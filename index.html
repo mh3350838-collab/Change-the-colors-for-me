@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> غيرلي الألوان </title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #10b981;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-600: #4b5563;
+            --gray-800: #1f2937;
+            --white: #ffffff;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #ffffff 100%);
+            color: var(--gray-800);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .main-content {
+            padding: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--gray-800);
+            font-size: 16px;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .color-preview {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .color-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--gray-100);
+            border-radius: 8px;
+        }
+        
+        .color-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 2px solid var(--gray-200);
+        }
+        
+        .color-label {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+        
+        .arrow {
+            font-size: 18px;
+            color: var(--gray-600);
+            font-weight: bold;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-800);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--gray-200);
+        }
+        
+        .btn:disabled {
+            background: var(--gray-200);
+            color: var(--gray-600);
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .output-section {
+            background: var(--gray-100);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .output-header h2 {
+            font-size: 18px;
+            color: var(--gray-800);
+        }
+        
+        .code-container {
+            background: var(--white);
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            padding: 15px;
+            overflow-x: auto;
+        }
+        
+        pre {
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            color: var(--gray-800);
+        }
+        
+        .note {
+            margin-top: 10px;
+            font-size: 13px;
+            color: var(--gray-600);
+            text-align: center;
+        }
+        
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        .alert-error {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+        
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        
+        @media (max-width: 768px) {
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .color-preview {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>  غيرلي الألوان  </h1>
+            <p class="subtitle">حوّل ألوان مشروعك بسهولة - أدخل الألوان القديمة والجديدة</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="alert alert-error" id="errorMessage"></div>
+            <div class="alert alert-success" id="successMessage"></div>
+            
+            <div class="form-group">
+                <label for="oldColors"> اللون القديم (المراد  تغييره)</label>
+                <textarea id="oldColors" placeholder="أدخل اللون القديم،   
+#4F81BD
+"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="newColor"> اللون الجديد (الذي تريد التغيير إليه)</label>
+                <input type="text" id="newColor" placeholder="#00DEF1">
+                <div class="color-preview" id="colorPreview">
+                    <!-- سيتم إضافة معاينة الألوان هنا -->
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn-primary" id="generateBtn">🛠️ توليد الكود</button>
+                <button class="btn-secondary" id="copyBtn" disabled>📋 نسخ الكود</button>
+            </div>
+            
+            <div class="output-section">
+                <div class="output-header">
+                    <h2>📄 الكود الجاهز</h2>
+                </div>
+                <div class="code-container">
+                    <pre><code id="outputCode">سيظهر الكود هنا بعد الضغط على "توليد الكود"</code></pre>
+                </div>
+                <p class="note">💡 الكود يعمل  على تغيير الألوان في النصوص والأشكال داخل البرنامج ولا يقوم بتغيير الصور أو الايقونات </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const oldColorsInput = document.getElementById('oldColors');
+            const newColorInput = document.getElementById('newColor');
+            const generateBtn = document.getElementById('generateBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const outputCode = document.getElementById('outputCode');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            const colorPreview = document.getElementById('colorPreview');
+            
+            // تحديث معاينة الألوان عند تغيير المدخلات
+            oldColorsInput.addEventListener('input', updateColorPreview);
+            newColorInput.addEventListener('input', updateColorPreview);
+            
+            function updateColorPreview() {
+                const oldColors = parseColors(oldColorsInput.value.trim());
+                const newColor = normalizeColor(newColorInput.value.trim());
+                
+                colorPreview.innerHTML = '';
+                
+                if (oldColors.length > 0 && newColor) {
+                    oldColors.forEach(oldColor => {
+                        const normalizedOld = normalizeColor(oldColor);
+                        if (normalizedOld) {
+                            const colorItem = document.createElement('div');
+                            colorItem.className = 'color-item';
+                            
+                            colorItem.innerHTML = `
+                                <div class="color-box" style="background-color: ${normalizedOld}"></div>
+                                <span class="color-label">${normalizedOld} (قبل)</span>
+                                <span class="arrow"></span>
+                                <div class="color-box" style="background-color: ${newColor}"></div>
+                                <span class="color-label">${newColor} (بعد)</span>
+                            `;
+                            
+                            colorPreview.appendChild(colorItem);
+                        }
+                    });
+                }
+            }
+            
+            // توليد الكود
+            generateBtn.addEventListener('click', function() {
+                hideMessages();
+                
+                try {
+                    validateInputs();
+                    const code = generateCode();
+                    outputCode.textContent = code;
+                    copyBtn.disabled = false;
+                    showSuccess('✅ تم توليد الكود بنجاح!');
+                } catch (error) {
+                    showError(error.message);
+                }
+            });
+            
+            // نسخ الكود
+            copyBtn.addEventListener('click', function() {
+                const code = outputCode.textContent;
+                if (code && code !== 'سيظهر الكود هنا بعد الضغط على "توليد الكود"') {
+                    navigator.clipboard.writeText(code).then(function() {
+                        showSuccess('✅ تم نسخ الكود بنجاح!');
+                    }).catch(function() {
+                        showError('❌ فشل نسخ الكود. حاول مرة أخرى.');
+                    });
+                }
+            });
+            
+            // وظائف المساعدة
+            function hideMessages() {
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'none';
+            }
+            
+            function showError(message) {
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+            }
+            
+            function showSuccess(message) {
+                successMessage.textContent = message;
+                successMessage.style.display = 'block';
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 3000);
+            }
+            
+            function validateInputs() {
+                const oldColors = oldColorsInput.value.trim();
+                const newColor = newColorInput.value.trim();
+                
+                if (!oldColors || !newColor) {
+                    throw new Error('⚠️ يرجى إدخال الألوان القديمة واللون الجديد');
+                }
+                
+                const sources = parseColors(oldColors);
+                if (sources.length === 0) {
+                    throw new Error('❌ لم يتم إدخال ألوان قديمة صالحة');
+                }
+                
+                if (!isValidColor(newColor)) {
+                    throw new Error('❌ اللون الجديد غير صالح');
+                }
+            }
+            
+            function isValidColor(color) {
+                if (!color) return false;
+                
+                // اختبار تنسيق hex
+                if (/^#([A-Fa-f0-9]{3}){1,2}$/.test(color)) return true;
+                
+                // اختبار تنسيق rgb/rgba
+                if (/^rgb(a)?\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,\s*[\d.]+\s*)?\)$/.test(color)) return true;
+                
+                // اختبار أسماء ألوان CSS
+                const tempDiv = document.createElement('div');
+                tempDiv.style.color = color;
+                return tempDiv.style.color !== '';
+            }
+            
+            function parseColors(colorText) {
+                const colors = colorText.split(/[\n,]/).map(c => c.trim()).filter(c => c);
+                const validColors = [];
+                
+                for (const color of colors) {
+                    if (isValidColor(color)) {
+                        validColors.push(color);
+                    }
+                }
+                
+                return [...new Set(validColors)];
+            }
+            
+            function normalizeColor(color) {
+                if (!color) return '';
+                
+                // تحويل أسماء الألوان إلى hex
+                const tempDiv = document.createElement('div');
+                tempDiv.style.color = color;
+                document.body.appendChild(tempDiv);
+                const computedColor = getComputedStyle(tempDiv).color;
+                document.body.removeChild(tempDiv);
+                
+                // تحويل rgb/rgba إلى hex
+                const rgbMatch = computedColor.match(/^rgb(a?)\((\d+),\s*(\d+),\s*(\d+)(?:,\s*[\d.]+)?\)$/);
+                if (rgbMatch) {
+                    const r = parseInt(rgbMatch[2]);
+                    const g = parseInt(rgbMatch[3]);
+                    const b = parseInt(rgbMatch[4]);
+                    return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toLowerCase()}`;
+                }
+                
+                // إذا كان hex بالفعل
+                if (/^#([A-Fa-f0-9]{3}){1,2}$/.test(color)) {
+                    // توسيع الصيغة المختصرة #abc إلى #aabbcc
+                    if (color.length === 4) {
+                        return `#${color[1]}${color[1]}${color[2]}${color[2]}${color[3]}${color[3]}`.toLowerCase();
+                    }
+                    return color.toLowerCase();
+                }
+                
+                return '';
+            }
+            
+            function hexToRgb(hex) {
+                const h = hex.replace('#', '');
+                if (!/^[0-9a-f]{6}$/i.test(h)) return null;
+                const n = parseInt(h, 16);
+                return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+            }
+            
+            function generateCode() {
+                const oldColors = parseColors(oldColorsInput.value.trim());
+                const newColor = normalizeColor(newColorInput.value.trim());
+                
+                if (oldColors.length === 0) {
+                    throw new Error('❌ لم يتم إدخال ألوان قديمة صالحة');
+                }
+                
+                // استخدام اللون الأول فقط كما في المثال
+                const fromHex = normalizeColor(oldColors[0]);
+                const toHex = newColor;
+                const rgb = hexToRgb(fromHex);
+                
+                if (!rgb) {
+                    throw new Error('❌ اللون القديم غير صالح');
+                }
+                
+                const rgbString = `${rgb[0]}, ${rgb[1]}, ${rgb[2]}`;
+                
+                return `(function () {
+  const FROM_HEX = '${fromHex}';
+  const TO_HEX   = '${toHex}';
+  const RGB      = '${rgbString}';
+
+  const SEL_INLINE =
+    \`[style*="${fromHex.toUpperCase()}" i], [style*="${rgbString}"], [style*="rgba(${rgbString}, 1)"]\`;
+  const SEL_SVG =
+    \`svg [fill="${fromHex.toUpperCase()}" i], svg [stroke="${fromHex.toUpperCase()}" i]\`;
+
+  function replaceInline(el) {
+    const s = el.getAttribute('style');
+    if (!s) return;
+    el.setAttribute('style',
+      s
+        .replace(/${fromHex.replace('#', '')}/gi, TO_HEX)
+        .replace(/rgb\\(\\s*${rgb[0]}\\s*,\\s*${rgb[1]}\\s*,\\s*${rgb[2]}\\s*\\)/gi, TO_HEX)
+        .replace(/rgba\\(\\s*${rgb[0]}\\s*,\\s*${rgb[1]}\\s*,\\s*${rgb[2]}\\s*,\\s*1\\s*\\)/gi, TO_HEX)
+    );
+  }
+  function replaceInSvg(node) {
+    if (node.hasAttribute('fill'))   node.setAttribute('fill', TO_HEX);
+    if (node.hasAttribute('stroke')) node.setAttribute('stroke', TO_HEX);
+  }
+  function patch(root=document){
+    root.querySelectorAll(SEL_INLINE).forEach(replaceInline);
+    root.querySelectorAll(SEL_SVG).forEach(replaceInSvg);
+  }
+
+  // حاول تحديد عنصر الحاوية لتصغير النطاق
+  const container =
+    document.querySelector('#story_content, .slide, #slide, #content') ||
+    document.body;
+
+  // إخفاء سريع قبل البدء
+  const prevVis = container.style.visibility;
+  container.style.visibility = 'hidden';
+
+  // نفّذ فورًا، ثم مرّة أخرى في الإطار التالي للتأكد من أي عناصر تأخرت
+  patch(container);
+  requestAnimationFrame(() => {
+    patch(container);
+    // إظهار بعد الاستبدال
+    container.style.visibility = prevVis || '';
+  });
+
+  // تغطية أي عناصر بتظهر بعد أجزاء من الثانية (Layers/States)
+  // محاولة/محاولتين إضافيتين فقط (بدون مراقب دائم لتفادي الثِقل)
+  setTimeout(() => patch(container), 120);
+  setTimeout(() => patch(container), 240);
+})();`;
+            }
+            
+            // تحديث المعاينة أول مرة
+            updateColorPreview();
+        });
+    </script>
+</body>
+</html>
